@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerar Loadstring</title>
+  <style>
+    body {
+      background-color: #0f0f0f;
+      font-family: Arial, sans-serif;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: #1a1a1a;
+      border-radius: 12px;
+      padding: 30px;
+      width: 400px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #00ff00;
+      margin-bottom: 20px;
+    }
+
+    p {
+      margin-bottom: 15px;
+      color: #cccccc;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      width: 80%;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: #00ff00;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00;
+      transition: transform 0.2s;
+      margin: 5px;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    pre {
+      background-color: #000000;
+      color: #00ff00;
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 15px;
+      font-family: monospace;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #00ff00;
+      color: #0f0f0f;
+      padding: 12px 24px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #00ff00;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, bottom 0.4s ease;
+      font-weight: bold;
+    }
+
+    .toast.show {
+      opacity: 1;
+      bottom: 60px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Gerar Loadstring</h1>
+    <p>Digite a URL do seu script para gerar o loadstring:</p>
+    <input type="text" id="scriptUrl" placeholder="https://exemplo.com/script.lua">
+    <br>
+    <button onclick="gerarLoadstring()">Gerar</button>
+    <button onclick="copiarLoadstring()">Copiar</button>
+    <pre id="resultado"></pre>
+  </div>
+
+  <div id="toast" class="toast">Loadstring copiado!</div>
+
+  <script>
+    function gerarLoadstring() {
+      const url = document.getElementById('scriptUrl').value.trim();
+      if (!url) return;
+      const resultado = `loadstring(game:HttpGet(\"${url}\"))()`;
+      document.getElementById('resultado').textContent = resultado;
+    }
+
+    function copiarLoadstring() {
+      const texto = document.getElementById('resultado').textContent;
+      if (!texto) return;
+      navigator.clipboard.writeText(texto).then(() => mostrarToast());
+    }
+
+    function mostrarToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+  </script>
+</body>
+</html>
